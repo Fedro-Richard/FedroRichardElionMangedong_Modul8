@@ -6,5 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Upload extends Model
 {
-    protected $fillable = ['filename', 'filepath'];
+    protected $fillable = ['filename', 'filepath', 'user_id'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
+
+
